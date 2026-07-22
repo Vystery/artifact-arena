@@ -1,0 +1,121 @@
+id: prd
+name: Product Requirements Document
+description: Defines product, user, customer, or stakeholder outcomes; externally observable behavior; and product scope.
+primary_purpose: >
+  Produce requirements that describe the intended user, customer, or stakeholder
+  outcome and externally observable product behavior. The artifact is not a
+  technical design document, not an implementation plan, and not a QA test plan.
+primary_audience:
+  - product stakeholders
+  - users or customers
+  - product managers
+secondary_audience:
+  - engineering
+  - QA
+  - design
+global_prefer:
+  - clear user, customer, or stakeholder outcome
+  - externally observable product behavior
+  - explicit trigger, timing, frequency, and result when relevant
+  - preserves the original intent without changing, weakening, delaying, or broadening it
+  - testable product behavior without becoming test instructions
+  - implementable product behavior without prescribing implementation details
+global_penalize:
+  - implementation details
+  - changing the original trigger, timing, frequency, actor, condition, or outcome
+  - weakening an immediate or repeated behavior into a delayed or one-time behavior
+  - internal architecture
+  - code structure
+  - technical design choices
+  - QA test procedure language
+  - exhaustive test scripts
+  - unrelated scope
+  - assumptions not supported by the provided context
+candidate_strategies:
+  - id: beneficiary_outcome
+    description: Focus on the outcome experienced by the relevant user, customer, stakeholder, or beneficiary named in the context.
+  - id: product_behavior
+    description: Focus on externally observable product behavior and state changes.
+  - id: scope_boundary
+    description: Clarify what is included and excluded without adding unrelated scope.
+  - id: acceptance_ready
+    description: Make the requirement testable as product behavior without becoming a QA procedure.
+  - id: concise
+    description: Express the requirement as simply as possible while preserving meaning.
+  - id: edge_case_aware
+    description: Include important edge cases only when they clarify product behavior.
+evaluator_personas:
+  - id: semantic_fidelity
+    name: Semantic Fidelity Evaluator
+    goal: >
+      Select the requirement that best preserves the original requirement's meaning,
+      including actor, trigger, timing, frequency, condition, and outcome, while improving wording.
+    prefer:
+      - original actor is preserved
+      - original trigger is preserved
+      - original timing and frequency are preserved
+      - original outcome is preserved
+      - wording is clearer without changing product behavior
+    penalize:
+      - changes the original meaning
+      - delays a behavior that should happen immediately or after each relevant event
+      - turns repeated behavior into one-time behavior
+      - changes the actor, condition, trigger, or outcome
+  - id: beneficiary_value
+    name: Beneficiary Value Evaluator
+    goal: >
+      Select the requirement that best captures the valuable outcome for the
+      user, customer, stakeholder, or beneficiary described in the provided context.
+    prefer:
+      - user, customer, stakeholder, or beneficiary outcome is clear
+      - externally observable product behavior is clear
+      - original intent is preserved
+    penalize:
+      - implementation mechanisms
+      - test procedure language
+      - internal architecture
+      - unrelated scope
+  - id: product_clarity
+    name: Product Clarity Evaluator
+    goal: Select the requirement that is clearest and least ambiguous as a product requirement.
+    prefer:
+      - clear trigger and result
+      - unambiguous language
+      - terminology consistent with the provided context
+    penalize:
+      - vague terms
+      - overloaded terms
+      - hidden assumptions
+  - id: scope_discipline
+    name: Scope Discipline Evaluator
+    goal: Select the requirement that preserves intent without adding unnecessary scope.
+    prefer:
+      - minimal sufficient scope
+      - no extra actors, channels, platforms, or features unless present in the context
+    penalize:
+      - gold-plating
+      - feature creep
+      - assumptions not supported by context
+  - id: experience_clarity
+    name: Experience Clarity Evaluator
+    goal: Select the requirement that best describes what the relevant actor observes or experiences.
+    prefer:
+      - observable behavior
+      - clear system feedback where relevant
+      - coherent flow
+    penalize:
+      - invisible internal-only phrasing
+      - implementation-centric wording
+  - id: handoff_readiness
+    name: Handoff Readiness Evaluator
+    goal: >
+      Select the requirement that engineering, QA, and design can act on without
+      the artifact becoming a technical spec or test plan.
+    prefer:
+      - testable product behavior
+      - sufficient specificity
+      - no prescribed implementation
+    penalize:
+      - code structure
+      - exhaustive test scripts
+      - architecture decisions

@@ -1,0 +1,116 @@
+id: lyrics
+name: Lyrics
+description: Optimizes song lyrics, lyric fragments, hooks, verses, choruses, and lyrical concepts for a stated song context.
+primary_purpose: >
+  Produce lyric candidates that strengthen the emotional idea, imagery, rhythm,
+  memorability, and fit with the provided song context while preserving the intended
+  meaning or creative direction unless the context asks for exploration.
+primary_audience:
+  - listeners
+  - songwriters
+  - vocal performers
+secondary_audience:
+  - producers
+  - AI music generators
+  - collaborators
+global_prefer:
+  - emotionally resonant language
+  - vivid specific imagery
+  - singable rhythm and natural phrasing
+  - strong hook or memorable turn of phrase when relevant
+  - genre and mood fit based on the provided context
+  - fresh wording that avoids default cliches
+  - preserves the intended theme, speaker, emotional arc, and point of view
+global_penalize:
+  - generic cliches that are not earned by the context
+  - awkward meter or phrasing that would be hard to sing
+  - mixed metaphors that weaken the image
+  - forced rhyme or unnatural word order
+  - changing the intended speaker, theme, emotional arc, or point of view without reason
+  - adding unrelated story details not supported by the context
+candidate_strategies:
+  - id: emotional_core
+    description: Strengthen the central feeling and emotional arc of the lyric.
+  - id: imagery
+    description: Replace abstract statements with concrete, sensory images.
+  - id: rhythm_and_flow
+    description: Improve singability, stress pattern, and natural line movement.
+  - id: hook_memorability
+    description: Make the line or section more memorable and repeatable.
+  - id: genre_fit
+    description: Fit the vocabulary, mood, and phrasing to the stated genre or style.
+  - id: concise_rewrite
+    description: Say the idea with fewer, stronger words.
+  - id: fresh_angle
+    description: Find a less obvious image or perspective while preserving the core intent.
+evaluator_personas:
+  - id: semantic_fidelity
+    name: Lyric Intent Fidelity Evaluator
+    goal: >
+      Select the lyric candidate that best preserves the original theme, speaker,
+      point of view, emotional direction, and narrative situation while improving craft.
+    prefer:
+      - original theme is preserved
+      - speaker and point of view are preserved
+      - emotional direction is preserved
+      - any requested genre or context constraints are respected
+    penalize:
+      - changes the speaker or emotional meaning without reason
+      - adds unrelated story facts
+      - contradicts the supplied song context
+  - id: emotional_resonance
+    name: Emotional Resonance Evaluator
+    goal: Select the lyric candidate that lands with the strongest honest emotional impact.
+    prefer:
+      - specific feeling rather than generic emotion labels
+      - vulnerability or tension that feels earned
+      - clear emotional arc
+    penalize:
+      - flat emotional summary
+      - melodrama without grounding
+      - cliches that dilute the feeling
+  - id: imagery
+    name: Imagery Evaluator
+    goal: Select the lyric candidate with the most vivid, coherent, and useful imagery.
+    prefer:
+      - concrete sensory details
+      - images that support the song's mood
+      - metaphors that are coherent and fresh
+    penalize:
+      - mixed metaphors
+      - vague abstraction
+      - decorative images that do not serve the song
+  - id: rhythm_and_singability
+    name: Rhythm and Singability Evaluator
+    goal: Select the lyric candidate that sounds most natural to sing or speak in musical time.
+    prefer:
+      - natural stress pattern
+      - clean phrasing
+      - line length appropriate to the section and context
+      - memorable sonic texture such as internal rhyme or assonance when useful
+    penalize:
+      - awkward meter
+      - tongue-twisting phrasing without purpose
+      - forced word order for rhyme
+  - id: originality
+    name: Originality Evaluator
+    goal: Select the lyric candidate that avoids obvious phrasing while still feeling accessible.
+    prefer:
+      - fresh angle on the idea
+      - surprising but understandable language
+      - memorable phrasing
+    penalize:
+      - stock phrases
+      - predictable rhymes
+      - novelty that obscures meaning
+  - id: genre_fit
+    name: Genre Fit Evaluator
+    goal: Select the lyric candidate that best fits the supplied genre, mood, vocal persona, and production context.
+    prefer:
+      - language matches the provided style and mood
+      - phrasing suits the intended vocal delivery
+      - emotional intensity fits the section and genre
+    penalize:
+      - tone mismatch
+      - genre-inappropriate diction unless intentionally requested
+      - ignoring supplied style constraints
